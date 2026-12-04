@@ -9,7 +9,7 @@ This matrix describes the Dart implementation targeted by these guides. Similar 
 | HTTP | Routing, groups, middleware, JSON, request attributes, responses | No general multipart/streaming parser or universal proxy policy |
 | Container | Explicit transient/singleton/instance bindings | No runtime reflection or automatic constructor discovery |
 | Providers | Ordered register/boot/reverse shutdown | Resources must be bounded and explicitly owned |
-| Console | Commands, generators, global project launcher | No `laravel new` project installer or PHP command compatibility |
+| Console | Project commands, generators, pinned `laravel new`, opt-in Flutter scaffold and explicit contract generator | No PHP command compatibility, arbitrary templates or overwrite mode |
 | SQL | PostgreSQL, SQLite, MySQL drivers, named connections, transactions | Portable subset; driver type and DDL differences remain |
 | Query builder | Bound filters, projection, order, pagination, aggregates, explicit joins/exists | Trusted identifiers; no arbitrary raw user SQL |
 | Models | Typed decoding, fillable fields, scopes, timestamps, soft delete, observers | No full dynamic Eloquent clone or optimistic locking |
@@ -59,6 +59,23 @@ This matrix describes the Dart implementation targeted by these guides. Similar 
 | Prometheus/readiness/liveness | Separate loopback listener, optional bearer authentication |
 | Benchmarks | Reproducible microbenchmarks with raw reports and explicit limitations |
 | Deployment | Native/container/systemd/proxy templates; environment-specific verification still required |
+
+## Optional client integration
+
+| Capability | Implemented scope | Boundary |
+| --- | --- | --- |
+| Backend independence | Standalone Dart HTTP/backend, Inertia and API-only workflows | No Flutter dependency in the core or global launcher |
+| Shared contracts | Explicit starter DTOs and strict bounded decoding | No generated ORM models or inferred API fields |
+| HTTP client | Native Dio, browser Fetch, bearer lifecycle and typed endpoints | No cookie login, token refresh or automatic write retries |
+| CORS | Exact configured API origins, bounded preflight, no cookies | Disabled by default; never replaces authorization |
+| Flutter adapter | Bloc/Cubit auth, native OS secure store, lifecycle expiry | Linux/Windows/Fuchsia need an explicit store |
+| Catalog app | Login, paginated products, create/rename/delete, English/Arabic | No money model, offline database, push service or production app guarantee |
+| Credential persistence | Android/iOS/macOS secure storage; browser memory only | Real signing and device secure-store behavior need platform verification |
+| Notifications | Native receive-only bounded bearer WebSocket; HTTP inbox on web | No browser bearer socket, replay, reconnect, distributed fan-out or background push |
+| CLI scaffolding | New destinations, pinned starter, embedded optional source snapshot | Existing backend/client files are never intentionally replaced |
+| Client generation | Version 1 bounded JSON contract, typed DTOs and endpoints | No generic OpenAPI import, unions, recursive models or `make:dto` command |
+
+Read [Flutter](optional-flutter.md), [client](dart-client.md) and [generation](contracts-codegen.md) for the exact commands and lifecycle rules. Optional package version is `0.1.0-dev.1`; CLI version is `0.2.0`.
 
 ## What passing verification means
 

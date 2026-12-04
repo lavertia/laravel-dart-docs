@@ -140,14 +140,13 @@ The example includes navigation, deferred and partial props, and a JSON form. It
 
 ```bash
 which -a laravel
-dart install https://github.com/lavertia/laravel-dart-framework.git \
-  --git-path packages/laravel_cli
+dart install 'laravel_dart_cli@{git: {url: https://github.com/lavertia/laravel-dart-framework.git, path: packages/laravel_cli}}'
 laravel --cli-version
 ```
 
 A missing `laravel` from the first command is normal before installation. Follow Dart's PATH instructions and reopen Terminal if needed. Herd and the PHP installer may already use the name; use `dart run bin/artisan.dart` until you deliberately select the intended executable.
 
-For a pinned installation, choose a reviewed framework commit and pass it as `--git-ref`. Do not paste a placeholder SHA unchanged.
+For a pinned installation, choose a reviewed full framework commit and include `ref: THE_FULL_SHA` inside the Git descriptor. Do not paste a placeholder unchanged. The current `dart install --help` documents descriptors; legacy Git flags may also be supported by your SDK. For a checked-out framework, run `dart install "laravel_dart_cli@{path: '$PWD/packages/laravel_cli'}"` from its root; the local path must be absolute.
 
 ```bash
 laravel help
@@ -156,12 +155,116 @@ laravel migrate
 laravel serve
 ```
 
-Run commands only inside a trusted application containing `.laravel-dart`. The launcher executes that project's Dart code.
+Run these project commands only inside a trusted application containing `.laravel-dart`. The launcher executes that project's Dart code.
+
+## Optional Flutter toolchain
+
+Skip this section for an API-only or Inertia application. The optional catalog's verified toolchain is Flutter **3.50.0**; its minimum is Flutter 3.47 / Dart 3.13. Flutter provides its own Dart SDK, so inspect `which -a dart` again after changing PATH.
+
+Use the [official SDK archive](https://docs.flutter.dev/install/archive) for your Mac's architecture and the [manual installation guide](https://docs.flutter.dev/install/manual), or clone the [3.50.0 release tag](https://github.com/flutter/flutter/releases/tag/3.50.0) into a new SDK directory:
+
+```bash
+cd ~/Developer
+git clone --depth 1 --branch 3.50.0 \
+  https://github.com/flutter/flutter.git flutter-3.50.0
+export PATH="$HOME/Developer/flutter-3.50.0/bin:$PATH"
+flutter --version
+dart --version
+flutter doctor -v
+flutter devices
+```
+
+Keep the SDK directory separate from your application. Add its PATH line once to your shell profile if you want it in future terminals. Do not clone over an existing SDK or run an automatic upgrade when reproducing a tested release. Intel developers should check the archive's x64 support for the chosen release; Flutter's manual guide announces the planned retirement of Intel Mac support.
+
+For macOS/iOS builds, install full Xcode first. If it is installed at the normal location, select it and complete its first-launch setup:
+
+```bash
+sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+sudo xcodebuild -runFirstLaunch
+sudo xcodebuild -license
+```
+
+Review the license interactively. These steps follow [Flutter's macOS setup guide](https://docs.flutter.dev/platform-integration/macos/setup); a Command Line Tools-only installation is not the complete Xcode toolchain. If native plugin setup needs CocoaPods, [Homebrew supplies it](https://formulae.brew.sh/formula/cocoapods):
+
+```bash
+brew install cocoapods
+pod --version
+flutter doctor -v
+```
+
+A browser-only run needs Chrome and the Flutter SDK; it does not require Apple signing. Native Apple runs require your own signing team, app identifier and Keychain Sharing setup. The scaffold creates the entitlement files but cannot choose your provisioning identity.
+
+## Add and run the Flutter catalog
+
+From the existing backend:
+
+```bash
+cd ~/Developer/my-dart-app
+laravel install:flutter --dry-run
+laravel install:flutter
+cd flutter_app
+flutter pub get --enforce-lockfile
+flutter analyze
+flutter test
+```
+
+The command creates a new client and leaves the backend's files intact. The default `flutter_app` has its own package dependencies and vendored optional packages. For a new project instead, use `laravel new mobile_shop --api --flutter` from a parent directory, then configure that new backend as above.
+
+For browser development, change the existing backend `.env` value to:
+
+```dotenv
+API_CORS_ORIGINS=http://127.0.0.1:7357
+```
+
+Start the API in terminal one:
+
+```bash
+cd ~/Developer/my-dart-app
+dart run bin/artisan.dart serve
+```
+
+Start Flutter in terminal two:
+
+```bash
+cd ~/Developer/my-dart-app/flutter_app
+flutter run -d chrome \
+  --web-hostname=127.0.0.1 \
+  --web-port=7357 \
+  --dart-define=API_BASE_URL=http://127.0.0.1:8080
+```
+
+Sign in with your locally provisioned administrator. Create, rename and delete a disposable product; test a member account to verify read-only UI and server denial of writes. A browser refresh requires sign-in again because browser credentials are memory-only. Use `Control-C` in each terminal to stop its process.
+
+For macOS, open the generated workspace and configure signing in Xcode:
+
+```bash
+open macos/Runner.xcworkspace
+flutter run -d macos \
+  --dart-define=API_BASE_URL=http://127.0.0.1:8080
+```
+
+Run these from `flutter_app`. Device addresses, native entitlement requirements and the isolated real-backend test flow are in [Flutter](optional-flutter.md). The catalog uses Material UI, Bloc/Cubit and Slang English/Arabic translations. Regenerate translations after editing their JSON files:
+
+```bash
+dart tool/generate_translations.dart
+```
+
+For a release web artifact, supply your actual HTTPS API origin and configure its exact deployed frontend CORS origin:
+
+```bash
+flutter build web --release \
+  --dart-define=API_BASE_URL=https://api.example.com
+```
+
+Replace `api.example.com`. Do not put credentials in build arguments. A successful web build is not proof of a signed native application or physical-device secure-storage operation.
 
 ## Check the application
 
+Return to the backend root after working inside the optional Flutter package:
+
 ```bash
-dart format --output=none --set-exit-if-changed .
+cd ~/Developer/my-dart-app
+dart format --output=none --set-exit-if-changed lib bin test tool
 dart analyze
 dart test --concurrency=1
 npm ci
@@ -170,7 +273,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-Use `dart format .` first if formatting needs to be applied. External integration tests need their own configured fixtures; inspect skipped tests. These commands do not automatically create production-like PostgreSQL/MySQL/Redis/SMTP/S3 services.
+Use `dart format lib bin test tool` first if formatting needs to be applied. External integration tests need their own configured fixtures; inspect skipped tests. These commands do not automatically create production-like PostgreSQL/MySQL/Redis/SMTP/S3 services.
 
 ## Build a native Mac executable
 

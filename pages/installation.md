@@ -81,11 +81,25 @@ Enter a password of at least 15 characters when prompted. The command is restric
 ## Install the optional short command
 
 ```bash
-dart install https://github.com/lavertia/laravel-dart-framework.git \
-  --git-path packages/laravel_cli
+dart install 'laravel_dart_cli@{git: {url: https://github.com/lavertia/laravel-dart-framework.git, path: packages/laravel_cli}}'
 laravel --cli-version
 ```
 
 Follow the installer's PATH guidance. If PHP Laravel or Herd already provides `laravel`, inspect `which -a laravel` and keep using `dart run bin/artisan.dart` until you deliberately resolve the name collision. Do not use `--overwrite` as a routine setup step.
 
-The launcher searches upward for `.laravel-dart`, then runs the project's Artisan entrypoint. It does not create a new project and does not replace the project's dependency pin. See [console](console.md).
+Normal commands search upward for `.laravel-dart`, then run the project's Artisan entrypoint. CLI 0.2.0 also implements `laravel new NAME` with a pinned starter, `install:flutter` and `generate:client`. These optional commands do not change an existing framework dependency pin. See [console](console.md) for pinned Git/local installation syntax and command boundaries.
+
+## Optional Flutter consumer
+
+After installing the CLI, an existing backend can receive a separate client:
+
+```bash
+laravel install:flutter --dry-run
+laravel install:flutter
+cd flutter_app
+flutter pub get --enforce-lockfile
+flutter analyze
+flutter test
+```
+
+Flutter is required only for that optional client. Use the [Flutter guide](optional-flutter.md) for SDK, native permissions, exact-origin CORS, secure storage and real API setup. `laravel new NAME --flutter` creates both a new backend and client; omit the flag for an independent Dart backend. Pure Dart consumers can use [laravel_client](dart-client.md) without Flutter.

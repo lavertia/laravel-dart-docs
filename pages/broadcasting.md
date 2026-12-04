@@ -16,7 +16,7 @@ The configured origin must be a trusted application origin. Explicit loopback de
 
 ## Authorize subscriptions
 
-A join needs both an exact browser origin match and an application-supplied authorization callback. The callback runs before joining and again for publication to that peer.
+By default a join needs both an exact browser origin match and an application-supplied authorization callback. The callback runs before joining and again for publication to that peer.
 
 Capture the credential and stable account identifier needed to reauthenticate; avoid retaining the entire request. A role change, logout, or disabled account should cause the next authorization check to fail.
 
@@ -33,3 +33,11 @@ WebSocket connections consume resources after the HTTP upgrade. Configure revers
 A publish in one isolate only reaches peers in that isolate. Starting four HTTP workers does not create a shared broadcast bus. If the application needs deployment-wide fan-out, add and verify a broker-backed design before relying on it.
 
 The implementation is not a Pusher, Laravel Echo, or Reverb protocol adapter. It does not provide replay, presence, client subscription negotiation, distributed fan-out, or a full realtime authorization service.
+
+## Optional native bearer client
+
+The starter can explicitly enable `/api/broadcast/token/notifications` with `API_BEARER_BROADCAST=true`. This requires its database and trusted origin/session configuration. The dedicated route derives the recipient from the bearer-authenticated account and rechecks that credential; it does not accept an arbitrary recipient from the client. Native clients may omit Origin on this route, while a supplied Origin must still match the hub. The existing browser session route retains its origin requirement.
+
+The optional Dart client's `notifications.watch()` uses the fixed same-origin path and puts the bearer credential in the native handshake header. It bounds handshake time, incoming frames and queued events, and closes on credential/session invalidation. Web clients use the HTTP notification inbox: the native bearer implementation is intentionally unavailable there, with no token-in-URL workaround.
+
+This opt-in adds neither distributed fan-out nor replay/reconnect semantics. Refer to the [client stream lifecycle](dart-client.md#native-notification-stream) before treating events as durable business state.

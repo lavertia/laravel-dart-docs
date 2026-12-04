@@ -46,3 +46,9 @@ An AOT build cannot depend on runtime discovery through `dart:mirrors`.
 Reusable database drivers, HTTP semantics, runtime supervision, and framework adapters belong in `laravel-dart-framework`. Domain-specific entities, policies, routes, and frontend pages belong in your application. This documentation repository contains guides and executable documentation examples only.
 
 When developing framework and application together, a local `pubspec_overrides.yaml` can use a path dependency. Keep that override out of application commits and restore the pinned Git dependency before release. See [contributing](contributing.md).
+
+## Optional client directories
+
+`laravel install:flutter` creates `flutter_app/` only when requested. Its `lib/core/` contains configuration, composition and localization; `lib/features/` contains startup, authentication and catalog state/presentation. The app has its own `pubspec.yaml`, lockfile, tests and platform projects.
+
+Its `packages/` directory vendors `laravel_contracts`, `laravel_client` and `laravel_flutter` source snapshots. The backend does not import these directories. In the framework repository, these packages and `laravel_codegen` live as independently resolved packages under `packages/`; `examples/flutter_catalog` is the canonical client template. Keep Dart-only and Flutter validation in their respective package roots. See [the package boundary table](optional-flutter.md#package-boundaries).

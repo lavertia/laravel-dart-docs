@@ -74,6 +74,52 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
+## New projects and optional Flutter
+
+Use CLI 0.2.0. Creation runs from a parent directory and each target must be new:
+
+```bash
+laravel --cli-version
+laravel --cli-help
+laravel new shop --dry-run
+laravel new shop --api
+laravel new mobile_shop --flutter
+laravel new full_shop --inertia --flutter
+```
+
+Within an existing backend:
+
+```bash
+laravel install:flutter --dry-run
+laravel install:flutter
+cd flutter_app
+flutter pub get --enforce-lockfile
+flutter analyze
+flutter test
+```
+
+Keep the API running separately. For web, configure its exact CORS origin first:
+
+```bash
+flutter run -d chrome \
+  --web-hostname=127.0.0.1 \
+  --web-port=7357 \
+  --dart-define=API_BASE_URL=http://127.0.0.1:8080
+```
+
+The backend `.env` needs `API_CORS_ORIGINS=http://127.0.0.1:7357`. macOS signing and device address details are in the [Mac guide](macos.md#optional-flutter-toolchain) and [Flutter guide](optional-flutter.md).
+
+## Explicit contract generation
+
+With a valid version 1 schema saved under the backend root and `flutter_app/lib` already present:
+
+```bash
+laravel generate:client --schema contracts/catalog.json --output flutter_app/lib/generated_api --dry-run
+laravel generate:client --schema contracts/catalog.json --output flutter_app/lib/generated_api
+```
+
+These are global CLI commands. Do not append them to `dart run bin/artisan.dart`. Generation is offline and refuses to overwrite changed existing output. See the [schema grammar](contracts-codegen.md); no OpenAPI importer or `make:dto` command is supplied.
+
 ## Generators
 
 Choose new class/table names; existing files are not overwritten:
@@ -86,7 +132,7 @@ dart run bin/artisan.dart make:middleware AuditRequest
 dart run bin/artisan.dart make:job GenerateReport
 dart run bin/artisan.dart make:listener RecordActivity
 dart run bin/artisan.dart make:provider BillingServiceProvider
-dart format .
+dart format lib bin test tool
 ```
 
 Implement and explicitly register generated classes before expecting them to run. Do not edit migrations already applied to a shared database.
@@ -148,7 +194,7 @@ Register real schedules and handlers first. A local example is available with `Q
 
 ```bash
 dart pub get --enforce-lockfile
-dart format --output=none --set-exit-if-changed .
+dart format --output=none --set-exit-if-changed lib bin test tool
 dart analyze
 dart test --concurrency=1
 npm ci
@@ -182,6 +228,7 @@ Run in the framework repository:
 
 ```bash
 dart pub get --enforce-lockfile
+dart format --output=none --set-exit-if-changed lib bin test tool example benchmarks
 dart analyze
 dart test --concurrency=1
 dart build cli --target=tool/runtime_smoke.dart --output=build/runtime-smoke
@@ -193,6 +240,28 @@ For the focused runtime suite:
 ```bash
 dart test test/supervisor_test.dart test/broadcast_runtime_test.dart --concurrency=1
 ```
+
+## Optional package verification
+
+From the corresponding framework package directory, run `dart pub get --enforce-lockfile`, `dart analyze`, and `dart test` for `laravel_contracts`, `laravel_client`, `laravel_codegen` and `laravel_cli`. Flutter is not required by those package test commands. Browser-target client tests additionally need Chrome/Chromium.
+
+From `packages/laravel_cli`:
+
+```bash
+dart run tool/sync_embedded.dart --check
+dart build cli --target=bin/laravel.dart --output=build/laravel
+dart tool/native_smoke.dart build/laravel/bundle/bin/laravel
+```
+
+The smoke exercises compiled offline commands without Dart, Git or Flutter on its child PATH. Scaffold/platform tests remain a separate check. From `packages/laravel_flutter` or the generated Flutter app:
+
+```bash
+flutter pub get --enforce-lockfile
+flutter analyze
+flutter test
+```
+
+After translation edits, run `dart tool/generate_translations.dart` from the Flutter app. Native notification streaming is tested separately from browser HTTP; web consumers use the inbox. Read [testing](testing.md#optional-client-verification) for coverage boundaries.
 
 ## Framework benchmarks
 

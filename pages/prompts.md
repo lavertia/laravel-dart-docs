@@ -199,3 +199,74 @@ path override or secret is committed. Run the required gates using the exact
 revision, retain the evidence, and report blockers before merging.
 Do not hide skipped tests, flaky retries, or unsupported platform claims.
 ```
+
+## Add the optional Flutter client
+
+```text
+Add the optional Flutter catalog to this trusted Laravel Dart backend.
+Inspect the actual CLI version, backend marker, project instructions, SDK
+constraints and working tree first. Keep the backend independent of Flutter.
+Use the implemented laravel install:flutter command with a new target; run its
+dry-run first. Preserve all existing backend files and do not overwrite a
+client that already exists. Inspect the embedded package versions and use the
+verified Flutter toolchain rather than inventing setup commands.
+
+Configure the real API origin, database, migrations and a prompted local test
+account. For web, allow only the explicit development origin through the
+existing API_CORS_ORIGINS setting. Keep browser tokens in memory. Use native
+OS secure storage with correct signing/entitlements on supported platforms;
+never fall back to plaintext or place passwords in ordinary dart-defines.
+
+Verify login, loading/empty/error states, pagination, create/rename/delete,
+server validation, duplicate SKU, forbidden member writes, session expiry and
+logout while editing. Check English/Arabic RTL, narrow layouts, keyboard focus
+and password clearing. Run analyzer, widget/Cubit tests and the isolated real
+API flow. Report native/device/signing checks separately from mocked storage
+coverage. Do not claim refresh tokens, offline sync or a browser bearer socket.
+```
+
+## Extend a typed API contract
+
+```text
+Extend [feature] across this Dart backend and its optional consumer.
+Read the server route/controller, authorization, DTOs and requestJson client
+before changing the contract. State the exact request and response envelopes.
+Add backend fields through an append-only migration when needed, preserve
+ownership checks and indexes, and verify server validation independently of UI.
+
+For generated code, use the implemented version 1 laravel_codegen JSON grammar.
+Declare models, safe scalar/list types, wire keys, same-origin paths, typed
+parameters and authentication explicitly. Do not call it an OpenAPI importer
+or invent make:dto. Represent identifiers larger than JavaScript's safe integer
+range as strings. Explain omitted-versus-null limitations for PATCH contracts.
+
+Run laravel generate:client --dry-run with an existing parent and a new output
+directory, generate deterministically, and review the diff without overwriting
+changed output. Analyze the consuming app and test actual wire responses,
+malformed data, forbidden access, typed errors and native/browser integer
+behavior. Keep Flutter and server dependencies out of pure DTOs and codegen.
+Update docs, example JSON and lockfiles with exact verification evidence.
+```
+
+## Review optional client security and lifecycle
+
+```text
+Review the optional Dart/Flutter client for [revision/workflow] against the
+actual backend. Trace token issuance, origin binding, storage, restoration,
+concurrent login/logout, expiry, late 401 responses and disposal. Verify that
+old account data cannot be shown after a new account signs in, and distinguish
+local clearing, persistent-store failure and confirmed server revocation.
+
+Inspect native Dio and browser Fetch separately. Confirm exact origin/URL
+validation, no redirect replay of passwords, browser credentials omitted,
+absolute deadlines, streamed byte bounds, cancellation and no automatic write
+retries. Test preflight and error CORS headers against configured origins.
+Do not disable TLS, origin checks or bounds to make integration pass.
+
+For notifications, keep native bearer tokens in handshake headers, bound
+frames/backlog/teardown and close on session changes. Browser consumers use the
+HTTP inbox; do not leak a token in a URL or subprotocol. Account for the server
+hub's isolate-local delivery without claiming replay or distributed fan-out.
+Report concrete findings, implement authorized fixes with regression coverage,
+and list physical-device secure-storage/signing checks that remain unverified.
+```

@@ -1,6 +1,6 @@
 export const site = {
   title: 'Laravel Dart',
-  version: '0.14.0-dev.1',
+  version: '0.15.0-dev.1',
   repository: 'https://github.com/lavertia/laravel-dart-docs',
   framework: 'https://github.com/lavertia/laravel-dart-framework',
   starter: 'https://github.com/lavertia/laravel-dart',
@@ -19,6 +19,10 @@ export const site = {
     { title: 'Frontend', pages: [
       ['inertia', 'Inertia & React'], ['forms', 'Forms & validation'],
       ['broadcasting', 'WebSocket broadcasting'],
+    ] },
+    { title: 'Optional clients', pages: [
+      ['optional-flutter', 'Flutter frontend'], ['dart-client', 'Dart API client'],
+      ['contracts-codegen', 'Contracts & code generation'],
     ] },
     { title: 'Data', pages: [
       ['database', 'Database connections'], ['queries', 'Query builder'],

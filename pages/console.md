@@ -1,6 +1,6 @@
 # Console & generators
 
-Artisan is the application's Dart console entrypoint. The optional `laravel` launcher delegates to that entrypoint from the project or a nested directory.
+Artisan is the application's Dart console entrypoint. The optional `laravel` launcher delegates normal project commands to that entrypoint from the project or a nested directory. CLI 0.2.0 also supplies explicit project creation, optional Flutter scaffolding and contract generation.
 
 ## Run a command
 
@@ -48,19 +48,52 @@ Custom commands boot the application and shut it down in a `finally` path. Retur
 ## Global launcher
 
 ```bash
-dart install https://github.com/lavertia/laravel-dart-framework.git \
-  --git-path packages/laravel_cli
+dart install 'laravel_dart_cli@{git: {url: https://github.com/lavertia/laravel-dart-framework.git, path: packages/laravel_cli}}'
 laravel --cli-version
 laravel route:list
 laravel migrate
 laravel serve
 ```
 
-For a reproducible installation, add `--git-ref` with a reviewed framework commit SHA. See the [official Dart install command](https://dart.dev/tools/dart-install).
+For a reproducible Git installation, add `ref: REVIEWED_FULL_COMMIT_SHA` inside the `git` descriptor, replacing the placeholder. The current SDK's `dart install --help` describes package descriptors; the [official install guide](https://dart.dev/tools/dart-install) also documents legacy Git flags. Check the installed SDK's syntax.
+
+From a reviewed framework checkout, an absolute local path works without a Git template fetch:
+
+```bash
+dart install "laravel_dart_cli@{path: '$PWD/packages/laravel_cli'}"
+```
+
+Run that command from the framework root. A relative local descriptor is resolved from Dart's temporary installer package, so do not substitute a relative path.
 
 The marker `.laravel-dart` must contain `laravel-dart-v1`. The launcher validates the marker and the project's entrypoint, then invokes Dart with an argument list rather than a shell command. It forwards the child's exit code.
 
 The global executable is AOT-compiled, while project dispatch uses `dart run`. A deployed server should use the complete [native application bundle](deployment.md).
+
+## Explicit optional commands
+
+Run project creation from a user-owned parent directory with a new destination:
+
+```bash
+laravel new shop --dry-run
+laravel new shop --api
+laravel new mobile_shop --flutter
+laravel new full_shop --inertia --flutter
+```
+
+API-only is the default; `--api` is explicit but optional. The starter revision is immutable inside the CLI release and printed by the dry run. It creates `.env` from the template without installing Dart/Node dependencies or migrating a database. Inertia enables the loopback demo only. Flutter requires its SDK only when that flag is chosen.
+
+Within an existing trusted backend:
+
+```bash
+laravel install:flutter --dry-run
+laravel install:flutter
+laravel generate:client --schema contracts/catalog.json --output lib/generated --dry-run
+laravel generate:client --schema contracts/catalog.json --output lib/generated
+```
+
+The Flutter target must be absent. Generated output is new or byte-identical; changed existing content is never overwritten. Schema/output parents must exist and be ordinary directories. Generation uses an explicit bounded JSON contract and does not import arbitrary OpenAPI documents. See [Flutter](optional-flutter.md) and [generation](contracts-codegen.md).
+
+These are global CLI commands, not application Artisan commands. `dart run bin/artisan.dart install:flutter` is not an implemented substitute. `laravel --cli-help` lists launcher-owned commands; `laravel help` still delegates to the backend.
 
 ## Available service commands
 

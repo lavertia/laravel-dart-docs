@@ -1,8 +1,8 @@
 # Laravel Dart documentation
 
-Original, community-maintained documentation for the independent Laravel-inspired Dart framework and application starter. Target release: **0.14.0-dev.1**, experimental.
+Original, community-maintained documentation for the independent Laravel-inspired Dart framework and application starter. Target release: **0.15.0-dev.1**, experimental.
 
-This repository contains 43 guides, a static documentation website, an end-to-end macOS command guide, reusable AI prompts, and executable Dart API samples. It is not affiliated with the Laravel organization and does not claim full Laravel feature parity.
+This repository contains 46 guides, a static documentation website, an end-to-end macOS command guide, 15 reusable AI prompts, and executable Dart API samples. It is not affiliated with the Laravel organization and does not claim full Laravel feature parity.
 
 ## Read the guides
 
@@ -12,6 +12,9 @@ This repository contains 43 guides, a static documentation website, an end-to-en
 - [AI prompt library](pages/prompts.md)
 - [Inertia and React](pages/inertia.md)
 - [Forms and validation](pages/forms.md)
+- [Optional Flutter frontend](pages/optional-flutter.md)
+- [Pure Dart API client](pages/dart-client.md)
+- [Contracts and typed client generation](pages/contracts-codegen.md)
 - [Workers, draining, and failure behavior](pages/runtime.md)
 - [Prometheus, readiness, and logs](pages/observability.md)
 - [Deployment](pages/deployment.md)

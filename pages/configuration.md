@@ -79,3 +79,16 @@ HTTP_WORKERS=2 HTTP_REQUEST_LOG=true dart run bin/artisan.dart serve
 ```
 
 Do not pass passwords or tokens as shell arguments in operational scripts. Use environment secret injection or protected files as appropriate. Do not source `.env` into a shell: its grammar is deliberately independent of shell syntax.
+
+## Optional browser clients
+
+Native Dart clients need no CORS policy. Flutter web or another separate browser origin uses an explicit comma-separated allowlist:
+
+```dotenv
+API_CORS_ORIGINS=http://127.0.0.1:7357
+API_BEARER_BROADCAST=false
+```
+
+`API_CORS_ORIGINS` is empty by default. Entries are exact origins without paths, credentials, queries or fragments. Production entries use HTTPS; loopback HTTP is a local/testing option. The policy applies to the API prefix and bounds methods, requested headers and preflight lifetime. It does not allow wildcard origins or browser cookie credentials and cannot replace identity/ability checks.
+
+`API_BEARER_BROADCAST` is a separate opt-in for native receive-only notification sockets. Enabling it requires a database and trusted `AUTH_ORIGIN` (or the local session configuration). It does not enable browser bearer sockets or distributed fan-out. See [Flutter setup](optional-flutter.md#flutter-web-and-cors) and [client notification lifecycle](dart-client.md#native-notification-stream).
