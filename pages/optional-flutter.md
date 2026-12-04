@@ -2,7 +2,7 @@
 
 A Flutter application can consume the Dart backend through its authenticated JSON API. Flutter, Inertia/React and API-only consumers remain separate choices. Installing or running the backend does not require Flutter, and adding the optional client does not change the backend's authorization rules.
 
-The implementation is in the framework repository's [optional packages](https://github.com/lavertia/laravel-dart-framework/tree/main/packages) and [catalog example](https://github.com/lavertia/laravel-dart-framework/tree/main/examples/flutter_catalog). These are independently resolved repository packages, currently `0.1.0-dev.1`, with `publish_to: none`; they are not separate published pub.dev packages.
+The implementation is in the framework repository's [optional packages](https://github.com/lavertia/laravel-dart-framework/tree/ba0c70f41d3f1ba7a4b01ad888f051d36a402a35/packages) and [catalog example](https://github.com/lavertia/laravel-dart-framework/tree/ba0c70f41d3f1ba7a4b01ad888f051d36a402a35/examples/flutter_catalog). These are independently resolved repository packages, currently `0.1.0-dev.1`, with `publish_to: none`; they are not separate published pub.dev packages.
 
 ## Package boundaries
 

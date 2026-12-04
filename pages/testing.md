@@ -2,6 +2,24 @@
 
 Verification combines static analysis, unit and integration tests, native bundles, and real browser behavior. Use a disposable database and retain the exact commit and command output.
 
+## Recorded Phase 7 verification
+
+The completed runs below belong to framework [`ac4a33ea9dfa8a656021d03ab585dfa25cc79a7a`](https://github.com/lavertia/laravel-dart-framework/commit/ac4a33ea9dfa8a656021d03ab585dfa25cc79a7a) and starter [`62811b47c5ba595a626059bd773e216355e2b4c5`](https://github.com/lavertia/laravel-dart/commit/62811b47c5ba595a626059bd773e216355e2b4c5), checked on 2026-12-04. The starter locks that framework revision.
+
+This documentation and its installation commands pin framework [`ba0c70f41d3f1ba7a4b01ad888f051d36a402a35`](https://github.com/lavertia/laravel-dart-framework/commit/ba0c70f41d3f1ba7a4b01ad888f051d36a402a35). Relative to the tested framework, it changes only the CLI's embedded starter reference to the verified starter above and release documentation. The runtime, optional client and catalog source are unchanged. Checks of this subsequent release commit are separate from the recorded runs below.
+
+The release commit has its own [core CI report](https://github.com/lavertia/laravel-dart-framework/actions/runs/47327391392), [optional-package/web/macOS report](https://github.com/lavertia/laravel-dart-framework/actions/runs/47327391391), and [Phase 6 portability/benchmark report](https://github.com/lavertia/laravel-dart-framework/actions/runs/47327391628). Consult those runs for results at that exact release revision.
+
+| Scope | Completed evidence |
+| --- | --- |
+| Framework core | [Run 47326084050](https://github.com/lavertia/laravel-dart-framework/actions/runs/47326084050): 129 tests, analysis/formatting, backend dependency isolation, three SQL drivers, configured service integrations, and native runtime checks passed. |
+| Optional packages, web and Mac | [Run 47326084155](https://github.com/lavertia/laravel-dart-framework/actions/runs/47326084155): contracts 7, client 47, generator 5 and CLI 12 tests passed; real browser Fetch checks and native client smoke passed. Catalog 14 tests, web build, and Intel/Apple silicon native Debug builds passed. Bridge VM results were 11 passed with 1 web-only skip; its browser storage check passed separately. |
+| Starter core and Inertia | [Run 47326162540](https://github.com/lavertia/laravel-dart/actions/runs/47326162540): 28 tests, three SQL drivers, service/native checks, and 5 Inertia browser tests passed. |
+| Real Flutter/API browser flow | [Run 47326163680](https://github.com/lavertia/laravel-dart/actions/runs/47326163680/job/145017746574): passed against the isolated SQLite-backed API, including memory-only browser storage, invalid/valid login, pagination, create/rename/delete, validation/SKU conflicts, logout, and member read-only controls with an actual forbidden write. |
+| Starter portability and container | [Run 47326162684](https://github.com/lavertia/laravel-dart/actions/runs/47326162684): both Mac architectures passed 26 tests with 2 external-SQL-service skips, native SQLite/runtime checks and 5 Inertia browser tests. The restricted nonroot container readiness, storage and graceful-shutdown gate passed. |
+
+The SQL fixture uses loopback PostgreSQL without TLS; verified-TLS integration coverage applies to the configured MySQL, Redis, SMTP and S3 fixtures. Native Mac compilation does not establish distribution signing or real Keychain/Keystore behavior. Physical-device and deployment-specific checks remain separate. These results are not a production-readiness certification.
+
 ## Baseline checks
 
 From the starter repository:

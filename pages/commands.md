@@ -76,7 +76,13 @@ npm run test:e2e
 
 ## New projects and optional Flutter
 
-Use CLI 0.2.0. Creation runs from a parent directory and each target must be new:
+Install CLI 0.2.0 from the documented release revision and follow the installer's PATH instructions:
+
+```bash
+dart install 'laravel_dart_cli@{git: {url: https://github.com/lavertia/laravel-dart-framework.git, path: packages/laravel_cli, ref: ba0c70f41d3f1ba7a4b01ad888f051d36a402a35}}'
+```
+
+If another `laravel` executable already exists, resolve that name deliberately as described in [console](console.md#global-launcher). Creation runs from a parent directory and each target must be new:
 
 ```bash
 laravel --cli-version

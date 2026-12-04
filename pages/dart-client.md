@@ -1,6 +1,6 @@
 # Dart API client
 
-`laravel_client` is an optional pure Dart package for the starter's identity, catalog and notification routes. It imports neither Flutter nor the server framework, database drivers or ORM. Its [source and tests](https://github.com/lavertia/laravel-dart-framework/tree/main/packages/laravel_client) define the supported wire API. Version `0.1.0-dev.1` requires Dart 3.13 or later.
+`laravel_client` is an optional pure Dart package for the starter's identity, catalog and notification routes. It imports neither Flutter nor the server framework, database drivers or ORM. Its [source and tests](https://github.com/lavertia/laravel-dart-framework/tree/ba0c70f41d3f1ba7a4b01ad888f051d36a402a35/packages/laravel_client) define the supported wire API. Version `0.1.0-dev.1` requires Dart 3.13 or later.
 
 Use this package in a Dart consumer or through the [Flutter adapter](optional-flutter.md). The backend remains independent of both.
 
@@ -13,11 +13,11 @@ dependencies:
   laravel_client:
     git:
       url: https://github.com/lavertia/laravel-dart-framework.git
-      ref: REVIEWED_FRAMEWORK_COMMIT
+      ref: ba0c70f41d3f1ba7a4b01ad888f051d36a402a35
       path: packages/laravel_client
 ```
 
-Replace the placeholder with a full commit SHA. Pub resolves the client's sibling `../laravel_contracts` dependency at that same Git revision. Keep the resulting lockfile. There is no published pub.dev release or automatic update service for these experimental repository packages.
+This descriptor pins the documented release. Pub resolves the client's sibling `../laravel_contracts` dependency at that same Git revision. Keep the resulting lockfile. There is no published pub.dev release or automatic update service for these experimental repository packages.
 
 ## Construct one owned client
 

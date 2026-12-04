@@ -4,6 +4,8 @@ Original, community-maintained documentation for the independent Laravel-inspire
 
 This repository contains 46 guides, a static documentation website, an end-to-end macOS command guide, 15 reusable AI prompts, and executable Dart API samples. It is not affiliated with the Laravel organization and does not claim full Laravel feature parity.
 
+The framework source pin is [`ba0c70f41d3f1ba7a4b01ad888f051d36a402a35`](https://github.com/lavertia/laravel-dart-framework/commit/ba0c70f41d3f1ba7a4b01ad888f051d36a402a35). The [release verification record](pages/testing.md#recorded-phase-7-verification) separates the tested runtime/starter pair from the subsequent CLI template pin and documentation changes.
+
 ## Read the guides
 
 - [Introduction](pages/introduction.md)

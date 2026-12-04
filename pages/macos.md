@@ -140,13 +140,13 @@ The example includes navigation, deferred and partial props, and a JSON form. It
 
 ```bash
 which -a laravel
-dart install 'laravel_dart_cli@{git: {url: https://github.com/lavertia/laravel-dart-framework.git, path: packages/laravel_cli}}'
+dart install 'laravel_dart_cli@{git: {url: https://github.com/lavertia/laravel-dart-framework.git, path: packages/laravel_cli, ref: ba0c70f41d3f1ba7a4b01ad888f051d36a402a35}}'
 laravel --cli-version
 ```
 
 A missing `laravel` from the first command is normal before installation. Follow Dart's PATH instructions and reopen Terminal if needed. Herd and the PHP installer may already use the name; use `dart run bin/artisan.dart` until you deliberately select the intended executable.
 
-For a pinned installation, choose a reviewed full framework commit and include `ref: THE_FULL_SHA` inside the Git descriptor. Do not paste a placeholder unchanged. The current `dart install --help` documents descriptors; legacy Git flags may also be supported by your SDK. For a checked-out framework, run `dart install "laravel_dart_cli@{path: '$PWD/packages/laravel_cli'}"` from its root; the local path must be absolute.
+The descriptor pins the documented release revision. Change it only when deliberately upgrading to another reviewed commit; the [verification record](testing.md#recorded-phase-7-verification) identifies the tested framework/starter pair. The current `dart install --help` documents descriptors; legacy Git flags may also be supported by your SDK. For a checked-out framework, run `dart install "laravel_dart_cli@{path: '$PWD/packages/laravel_cli'}"` from its root; the local path must be absolute.
 
 ```bash
 laravel help

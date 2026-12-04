@@ -2,7 +2,7 @@
 
 Share explicit JSON contracts between the Dart API and its consumers. The optional `laravel_contracts` package supplies DTOs for the existing starter; `laravel_codegen` generates application-specific DTOs and endpoint methods from a small, versioned JSON format. Neither package depends on Flutter, the server framework or ORM at runtime.
 
-The [contracts source](https://github.com/lavertia/laravel-dart-framework/tree/main/packages/laravel_contracts) and [generator source/tests](https://github.com/lavertia/laravel-dart-framework/tree/main/packages/laravel_codegen) are the reference. These are repository packages at `0.1.0-dev.1`, not published pub.dev releases.
+The [contracts source](https://github.com/lavertia/laravel-dart-framework/tree/ba0c70f41d3f1ba7a4b01ad888f051d36a402a35/packages/laravel_contracts) and [generator source/tests](https://github.com/lavertia/laravel-dart-framework/tree/ba0c70f41d3f1ba7a4b01ad888f051d36a402a35/packages/laravel_codegen) are the reference. These are repository packages at `0.1.0-dev.1`, not published pub.dev releases.
 
 ## Existing starter DTOs
 

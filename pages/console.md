@@ -48,14 +48,14 @@ Custom commands boot the application and shut it down in a `finally` path. Retur
 ## Global launcher
 
 ```bash
-dart install 'laravel_dart_cli@{git: {url: https://github.com/lavertia/laravel-dart-framework.git, path: packages/laravel_cli}}'
+dart install 'laravel_dart_cli@{git: {url: https://github.com/lavertia/laravel-dart-framework.git, path: packages/laravel_cli, ref: ba0c70f41d3f1ba7a4b01ad888f051d36a402a35}}'
 laravel --cli-version
 laravel route:list
 laravel migrate
 laravel serve
 ```
 
-For a reproducible Git installation, add `ref: REVIEWED_FULL_COMMIT_SHA` inside the `git` descriptor, replacing the placeholder. The current SDK's `dart install --help` describes package descriptors; the [official install guide](https://dart.dev/tools/dart-install) also documents legacy Git flags. Check the installed SDK's syntax.
+The descriptor uses the immutable documentation release pin. Its CLI creates starter `62811b47c5ba595a626059bd773e216355e2b4c5`, whose framework dependency is the verified runtime revision recorded in [testing](testing.md#recorded-phase-7-verification). The current SDK's `dart install --help` describes package descriptors; the [official install guide](https://dart.dev/tools/dart-install) also documents legacy Git flags. Check the installed SDK's syntax.
 
 From a reviewed framework checkout, an absolute local path works without a Git template fetch:
 

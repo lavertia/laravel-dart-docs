@@ -81,7 +81,7 @@ Enter a password of at least 15 characters when prompted. The command is restric
 ## Install the optional short command
 
 ```bash
-dart install 'laravel_dart_cli@{git: {url: https://github.com/lavertia/laravel-dart-framework.git, path: packages/laravel_cli}}'
+dart install 'laravel_dart_cli@{git: {url: https://github.com/lavertia/laravel-dart-framework.git, path: packages/laravel_cli, ref: ba0c70f41d3f1ba7a4b01ad888f051d36a402a35}}'
 laravel --cli-version
 ```
 
