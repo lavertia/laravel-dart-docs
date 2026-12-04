@@ -1,0 +1,62 @@
+name: Documentation CI
+on:
+  workflow_dispatch:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run check
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: documentation-browser-review
+          path: test-results
+          if-no-files-found: ignore
+      - run: npm run build
+        env:
+          DOCS_BASE_PATH: /laravel-dart-docs/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: documentation-site
+          path: dist
+  examples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: docs
+      - id: framework
+        run: echo "ref=$(cat docs/framework-ref.txt)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: lavertia/laravel-dart-framework
+          ref: ${{ steps.framework.outputs.ref }}
+          path: framework
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: '3.14.2'
+      - run: dart pub get --enforce-lockfile
+        working-directory: docs/examples
+      - run: dart format --output=none --set-exit-if-changed .
+        working-directory: docs/examples
+      - run: dart analyze
+        working-directory: docs/examples
+      - run: dart run bin/examples.dart
+        working-directory: docs/examples
+      - run: dart build cli --target=bin/examples.dart --output=build/examples
+        working-directory: docs/examples
+      - run: ./build/examples/bundle/bin/examples
+        working-directory: docs/examples

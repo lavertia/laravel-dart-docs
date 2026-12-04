@@ -1,0 +1,8 @@
+name: laravel_dart_documentation_examples
+description: Executable public API examples for Laravel Dart documentation.
+publish_to: none
+environment:
+  sdk: '>=3.13.0 <4.0.0'
+dependencies:
+  laravel_dart_framework:
+    path: ../../framework
